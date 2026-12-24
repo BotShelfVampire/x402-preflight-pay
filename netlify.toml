@@ -1,0 +1,30 @@
+[build]
+  publish = "public"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/x402/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/.well-known/x402.json"
+  to = "/.netlify/functions/x402/.well-known/x402.json"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/llms.txt"
+  to = "/.netlify/functions/x402/llms.txt"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/openapi.json"
+  to = "/.netlify/functions/x402/openapi.json"
+  status = 200
+  force = true

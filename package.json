@@ -1,0 +1,15 @@
+{
+  "name": "x402-preflight-pay",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Zero-dependency x402 V2 endpoint compliance auditor, remediation pack, and PayAI-settled x402 server (Base + Solana USDC).",
+  "bin": {
+    "x402-preflight": "./src/cli.mjs"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "audit": "node src/cli.mjs",
+    "test": "node test/verify.mjs"
+  },
+  "license": "MIT"
+}

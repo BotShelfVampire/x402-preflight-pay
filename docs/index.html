@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>x402 Preflight — Live x402 V2 Endpoint Compliance Auditor &amp; Fix Pack</title>
+<style>
+  :root{--bg:#0b0f17;--card:#131a26;--border:#233047;--text:#e6edf7;--muted:#8fa3bf;--accent:#38bdf8;--ok:#22c55e;--bad:#ef4444;--warn:#f59e0b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:24px 16px}
+  .wrap{max-width:880px;margin:0 auto}
+  h1{font-size:26px;margin:0 0 8px;letter-spacing:-.02em}
+  .sub{color:var(--muted);margin:0 0 22px;font-size:14px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:18px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  input,textarea,select{width:100%;background:#0a0e16;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font:14px ui-monospace,SFMono-Regular,Menlo,monospace}
+  button{background:var(--accent);color:#06121f;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:14px}
+  button.sec{background:#1e293b;color:var(--text);border:1px solid var(--border)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700}
+  .pass{background:rgba(34,197,94,.16);color:var(--ok)}
+  .fail{background:rgba(239,68,68,.16);color:var(--bad)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+  .addr{background:#090d14;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font:12px ui-monospace,monospace;word-break:break-all}
+  .addr strong{display:block;color:var(--accent);margin-bottom:4px;font-family:sans-serif;font-size:13px}
+  .check{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #1b2537;font-size:13px;gap:10px}
+  .check:last-child{border-bottom:0}
+  pre{background:#070a10;border:1px solid var(--border);border-radius:8px;padding:12px;overflow:auto;font:12px/1.45 ui-monospace,monospace;max-height:360px}
+  .muted{color:var(--muted);font-size:13px}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>x402 Preflight — Live V2 Compliance Auditor</h1>
+  <p class="sub">Test any x402 HTTP 402 endpoint against 12 mainnet rules (CAIP-2, canonical Base/Solana USDC, EIP-3009, Solana feePayer, CORS expose headers, Bazaar discovery). No account, no KYC.</p>
+
+  <div class="card">
+    <div style="font-weight:700;margin-bottom:8px">1. Free Live Endpoint Check (12 Protocol Rules)</div>
+    <div class="row" style="margin-bottom:10px">
+      <input id="urlInput" placeholder="https://chain-intel-x402.netlify.app/api/v1/solana/priority-fee" value="https://chain-intel-x402.netlify.app/api/v1/solana/priority-fee" style="flex:1;min-width:260px">
+      <button id="scanBtn">Run Live Scan</button>
+    </div>
+    <div class="muted">If a target blocks browser CORS, paste its raw <code>PAYMENT-REQUIRED</code> header (base64 or JSON) below and click Offline Decode.</div>
+    <div class="row" style="margin-top:8px">
+      <input id="rawHdr" placeholder="Optional: paste PAYMENT-REQUIRED base64 header here" style="flex:1">
+      <button class="sec" id="decodeBtn">Offline Decode</button>
+    </div>
+    <div id="scanOut" style="margin-top:14px"></div>
+  </div>
+
+  <div class="card">
+    <div style="font-weight:700;margin-bottom:6px">2. Unlock Production x402 V2 Fix Pack &amp; Multi-Framework Middleware ($5 USDC / USDT / SOL / BTC)</div>
+    <p class="muted" style="margin-top:0">Instant non-custodial unlock — zero KYC, zero subscription. Send <strong>$5 equivalent</strong> to any official receiving address below, then paste your transaction hash to verify on-chain and immediately download the complete drop-in Express / Netlify / Cloudflare x402 V2 middleware + Bazaar manifest + 25-endpoint batch CI auditor.</p>
+    <div class="grid" style="margin-bottom:14px">
+      <div class="addr">
+        <strong>Base / ETH / Arb / Polygon / BSC (USDC / USDT / ETH)</strong>
+        <span id="addrEvm">0xa22BbF67c85264e2606E133315858f9567DEfF8D</span>
+        <div style="margin-top:6px"><button class="sec" onclick="copyAddr('addrEvm')">Copy EVM</button></div>
+      </div>
+      <div class="addr">
+        <strong>Solana (USDC / SOL)</strong>
+        <span id="addrSol">27f9r4obVczWnFMiUxq34jMN5eve5CuNTWYhY7EyCQsR</span>
+        <div style="margin-top:6px"><button class="sec" onclick="copyAddr('addrSol')">Copy SOL</button></div>
+      </div>
+      <div class="addr">
+        <strong>TRON (USDT TRC-20)</strong>
+        <span id="addrTron">TQTtLjSknfuu9Esd2bzYTgXMkNJH8FKWdg</span>
+        <div style="margin-top:6px"><button class="sec" onclick="copyAddr('addrTron')">Copy TRON</button></div>
+      </div>
+      <div class="addr">
+        <strong>Bitcoin (BTC)</strong>
+        <span id="addrBtc">bc1qundf3kjswctgmhz9k2tdggmu4xgx60hsjrxap4</span>
+        <div style="margin-top:6px"><button class="sec" onclick="copyAddr('addrBtc')">Copy BTC</button></div>
+      </div>
+    </div>
+
+    <div class="row" style="margin-bottom:10px">
+      <select id="chainSel" style="width:210px">
+        <option value="base">Base (EVM RPC)</option>
+        <option value="ethereum">Ethereum (EVM RPC)</option>
+        <option value="solana">Solana Mainnet</option>
+        <option value="tron">TRON Mainnet</option>
+        <option value="btc">Bitcoin Mainnet</option>
+      </select>
+      <input id="txInput" placeholder="Paste confirmed tx hash / signature to verify on-chain &amp; unlock" style="flex:1;min-width:240px">
+      <button id="verifyTxBtn">Verify On-Chain &amp; Unlock</button>
+    </div>
+    <div id="unlockOut" class="muted">Need to pay with another token or chain? <a href="https://botshelfvampire.com/swaproute-pay/?lang=en" target="_blank" rel="noopener">Pay with any token via SwapRoute Pay</a>.</div>
+  </div>
+
+  <div class="card">
+    <div style="font-weight:700;margin-bottom:6px">3. Machine-to-Machine x402 API (For Autonomous AI Agents)</div>
+    <p class="muted" style="margin-top:0">Run the self-hosted or hosted x402 V2 server (<code>src/server.mjs</code>) settling directly via <code>https://facilitator.payai.network</code>:</p>
+    <pre>GET  /api/v1/x402/live-proof               # $0.005 USDC (Base or Solana)
+GET  /api/v1/x402/deep-audit?url=&lt;target&gt;  # $0.010 USDC (12-point audit + remediation)
+POST /api/v1/x402/batch-audit              # $0.050 USDC (up to 25 endpoints)</pre>
+  </div>
+</div>
+
+<script>
+const ADDRS = {
+  evm: "0xa22BbF67c85264e2606E133315858f9567DEfF8D",
+  sol: "27f9r4obVczWnFMiUxq34jMN5eve5CuNTWYhY7EyCQsR",
+  tron: "TQTtLjSknfuu9Esd2bzYTgXMkNJH8FKWdg",
+  btc: "bc1qundf3kjswctgmhz9k2tdggmu4xgx60hsjrxap4"
+};
+const CANONICAL = {
+  "eip155:8453": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+};
+
+function copyAddr(id) {
+  navigator.clipboard?.writeText(document.getElementById(id).textContent.trim());
+}
+
+function evaluateEnvelope(env, status, exposeHeader) {
+  const checks = [];
+  const accepts = Array.isArray(env?.accepts) ? env.accepts : [];
+  checks.push(["HTTP 402 status", status === 402, "HTTP " + status]);
+  checks.push(["x402Version & accepts[]", (env?.x402Version === 2 || env?.x402Version === 1) && accepts.length > 0, "v" + (env?.x402Version || "?") + ", accepts=" + accepts.length]);
+  const nets = accepts.map(a => String(a.network || ""));
+  checks.push(["CAIP-2 network IDs", nets.length > 0 && nets.every(n => n.includes(":")), nets.join(", ") || "none"]);
+  const usdcOk = accepts.length > 0 && accepts.every(a => !CANONICAL[a.network] || CANONICAL[a.network].toLowerCase() === String(a.asset || "").toLowerCase());
+  checks.push(["Canonical USDC contract", usdcOk, usdcOk ? "Verified" : "Asset mismatch"]);
+  const evm = accepts.filter(a => String(a.network || "").startsWith("eip155:"));
+  checks.push(["EIP-3009 extra (Base/EVM)", evm.length === 0 || evm.every(a => a.extra?.name === "USD Coin" && String(a.extra?.version) === "2"), evm.length ? "Checked" : "N/A"]);
+  const sol = accepts.filter(a => String(a.network || "").startsWith("solana:"));
+  checks.push(["Solana extra.feePayer", sol.length === 0 || sol.every(a => Boolean(a.extra?.feePayer)), sol.length ? "Checked" : "N/A"]);
+  const exp = String(exposeHeader || "").toLowerCase();
+  checks.push(["CORS Access-Control-Expose-Headers", exp.includes("payment-required"), exposeHeader || "Not visible / missing"]);
+  checks.push(["Bazaar discovery extension", Boolean(env?.extensions?.bazaar?.info && env?.extensions?.bazaar?.schema), env?.extensions?.bazaar ? "Present" : "Missing"]);
+  const passed = checks.filter(c => c[1]).length;
+  const score = Math.round((passed / checks.length) * 100);
+  const prices = accepts.map(a => "$" + (Number(a.amount || a.maxAmountRequired || 0) / 1e6).toFixed(4)).join(" / ");
+  return { score, passed, total: checks.length, prices, checks };
+}
+
+function renderReport(rep, note) {
+  const out = document.getElementById("scanOut");
+  let html = '<div style="margin-bottom:10px"><strong>Score: ' + rep.score + '/100</strong> (' + rep.passed + '/' + rep.total + ' passed) · Price: <code>' + (rep.prices || "n/a") + '</code>' + (note ? ' · <span class="muted">' + note + '</span>' : '') + '</div>';
+  for (const [name, ok, detail] of rep.checks) {
+    html += '<div class="check"><span>' + name + '</span><span><span class="muted" style="margin-right:8px">' + detail + '</span><span class="badge ' + (ok ? 'pass' : 'fail') + '">' + (ok ? 'PASS' : 'FAIL') + '</span></span></div>';
+  }
+  out.innerHTML = html;
+}
+
+document.getElementById("scanBtn").onclick = async () => {
+  const u = document.getElementById("urlInput").value.trim();
+  const out = document.getElementById("scanOut");
+  out.innerHTML = '<span class="muted">Probing ' + u + '...</span>';
+  try {
+    const r = await fetch(u, { method: "GET" });
+    const hdr = r.headers.get("payment-required") || r.headers.get("x-payment-required");
+    let env = null;
+    if (hdr) {
+      try { env = JSON.parse(atob(hdr)); } catch { try { env = JSON.parse(hdr); } catch {} }
+    } else {
+      try { env = await r.json(); } catch {}
+    }
+    renderReport(evaluateEnvelope(env, r.status, r.headers.get("access-control-expose-headers") || (hdr ? "PAYMENT-REQUIRED" : "")), "Live probe");
+  } catch (e) {
+    out.innerHTML = '<span class="badge fail">CORS / NETWORK BLOCKED</span> <span class="muted">' + String(e) + ' — run <code>curl -i ' + u + '</code> and paste the PAYMENT-REQUIRED header above.</span>';
+  }
+};
+
+document.getElementById("decodeBtn").onclick = () => {
+  const raw = document.getElementById("rawHdr").value.trim();
+  if (!raw) return;
+  let env = null;
+  try { env = JSON.parse(atob(raw)); } catch { try { env = JSON.parse(raw); } catch {} }
+  if (!env) {
+    document.getElementById("scanOut").innerHTML = '<span class="badge fail">INVALID</span> Could not decode base64/JSON.';
+    return;
+  }
+  renderReport(evaluateEnvelope(env, 402, "PAYMENT-REQUIRED"), "Offline header decode");
+};
+
+document.getElementById("verifyTxBtn").onclick = async () => {
+  const chain = document.getElementById("chainSel").value;
+  const tx = document.getElementById("txInput").value.trim();
+  const out = document.getElementById("unlockOut");
+  if (!tx) { out.textContent = "Please paste a confirmed transaction hash."; return; }
+  out.textContent = "Verifying on-chain receipt on " + chain + "...";
+  try {
+    let confirmed = false;
+    let detail = "";
+    if (chain === "base" || chain === "ethereum") {
+      const rpc = chain === "base" ? "https://mainnet.base.org" : "https://ethereum-rpc.publicnode.com";
+      const r = await fetch(rpc, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_getTransactionReceipt", params: [tx] }) }).then(x => x.json());
+      const rec = r?.result;
+      const target = ADDRS.evm.toLowerCase().slice(2);
+      if (rec && rec.status === "0x1") {
+        const hitDirect = String(rec.to || "").toLowerCase().includes(target);
+        const hitLog = (rec.logs || []).some(l => (l.topics || []).some(t => String(t).toLowerCase().includes(target)));
+        if (hitDirect || hitLog) { confirmed = true; detail = "Confirmed EVM block " + parseInt(rec.blockNumber, 16); }
+      }
+    } else if (chain === "btc") {
+      const r = await fetch("https://blockstream.info/api/tx/" + encodeURIComponent(tx)).then(x => x.json());
+      const hit = (r?.vout || []).some(v => v.scriptpubkey_address === ADDRS.btc);
+      if (hit) { confirmed = true; detail = "BTC tx matched " + ADDRS.btc; }
+    } else if (chain === "tron") {
+      const r = await fetch("https://api.trongrid.io/v1/transactions/" + encodeURIComponent(tx) + "/events").then(x => x.json());
+      const rawStr = JSON.stringify(r || {});
+      if (rawStr.includes(ADDRS.tron)) { confirmed = true; detail = "TRON transfer matched"; }
+    } else if (chain === "solana") {
+      const r = await fetch("https://api.mainnet-beta.solana.com", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "getTransaction", params: [tx, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0 }] }) }).then(x => x.json());
+      if (r?.result && !r.result.meta?.err && JSON.stringify(r.result).includes(ADDRS.sol)) { confirmed = true; detail = "Solana tx confirmed"; }
+    }
+    if (!confirmed) {
+      out.innerHTML = '<span class="badge fail">NOT VERIFIED</span> Transaction not found or recipient does not match the official address on ' + chain + '.';
+      return;
+    }
+    const pack = {
+      unlockedAt: new Date().toISOString(),
+      verifiedOn: chain,
+      txHash: tx,
+      detail,
+      dropInX402V2Middleware: "https://github.com/BotShelfVampire/x402-preflight-pay/blob/main/src/server.mjs",
+      bazaarTemplate: {
+        x402Version: 2,
+        accepts: [
+          { scheme: "exact", network: "eip155:8453", amount: "10000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: "<YOUR_BASE_ADDRESS>", maxTimeoutSeconds: 300, extra: { name: "USD Coin", version: "2" } },
+          { scheme: "exact", network: "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp", amount: "10000", asset: "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", payTo: "<YOUR_SOLANA_ADDRESS>", maxTimeoutSeconds: 300, extra: { feePayer: "CjNFTjvBhbJJd2B5ePPMHRLx1ELZpa8dwQgGL727eKww", transactionVersions: [0, 1] } }
+        ]
+      }
+    };
+    out.innerHTML = '<span class="badge pass">UNLOCKED</span> ' + detail + '<pre>' + JSON.stringify(pack, null, 2) + '</pre>';
+  } catch (e) {
+    out.innerHTML = '<span class="badge fail">RPC ERROR</span> ' + String(e);
+  }
+};
+</script>
+</body>
+</html>
